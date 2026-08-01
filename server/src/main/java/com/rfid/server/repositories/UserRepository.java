@@ -1,9 +1,9 @@
 package com.rfid.server.repositories;
 
 import com.rfid.server.models.UserModel;
-import org.hibernate.internal.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<UserModel, Long> {

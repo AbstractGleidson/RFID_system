@@ -23,6 +23,11 @@ public class TicketModel {
     @JoinColumn(name = "id_user", nullable = false)
     private UserModel user;
 
+    // construtor que inicializa a data
+    public TicketModel(){
+        onCreateDateUser();
+    }
+
     public UserModel getUser() {
         return user;
     }
@@ -36,7 +41,7 @@ public class TicketModel {
     }
 
     // cria a data de uso da passagem de acordo com a data atual
-    public void onCreateDateUser(LocalDateTime dateUser) {
+    public void onCreateDateUser() {
         this.dateUser = LocalDateTime.now();
     }
 

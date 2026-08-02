@@ -35,6 +35,7 @@ public class TicketController {
 
     // Endpoint: Cadastra o uso de um ticket
     // Caminho completo: GET /tickets/user/{tag_uid}
+    @CrossOrigin
     @GetMapping("/use/{tag_uid}")
     public ResponseEntity<?> registerUserTicket(@PathVariable String tag_uid) throws UserNotFound, InvalidNumberTickets {
 

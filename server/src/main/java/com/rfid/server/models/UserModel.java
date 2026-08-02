@@ -10,7 +10,7 @@ public class UserModel{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_user")
-    private Long userID;
+    private int userID;
 
     // nome do usuário
     @Column(name = "name", nullable = false, length = 200)
@@ -22,7 +22,7 @@ public class UserModel{
 
     // tag uid do usuário
     @Column(name = "tag_uid", nullable = false, length = 50, unique = true)
-    private String userUid;
+    private String tagUid;
 
     // quantidade de passagens que do usuário
     @Column(name = "tickets", nullable = false)
@@ -40,15 +40,15 @@ public class UserModel{
         return tickets;
     }
 
-    public Long getUserID() {
+    public int getUserID() {
         return userID;
     }
 
-    public String getUserUid() {
-        return userUid;
+    public String getTagUid() {
+        return tagUid;
     }
 
-    public void setUserID(Long userID) {
+    public void setUserID(int userID) {
         this.userID = userID;
     }
 
@@ -64,7 +64,7 @@ public class UserModel{
         this.tickets = tickets;
     }
 
-    public void setUserUid(String userUid) {
-        this.userUid = userUid;
+    public void setTagUid(String tagUid) {
+        this.tagUid = tagUid;
     }
 }

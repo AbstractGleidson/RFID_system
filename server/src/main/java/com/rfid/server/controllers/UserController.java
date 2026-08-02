@@ -15,11 +15,6 @@ public class UserController {
     @Autowired
     private UserRepository userRepository;
 
-    @GetMapping("/user/hello")
-    public String helloWorld(){
-        return "Olá user!";
-    }
-
     // Endpoint: Buscar usuário por CPF
     // Caminho completo: GET /user/{cpf}
     @GetMapping("/user/{cpf}")

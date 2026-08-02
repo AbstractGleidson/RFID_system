@@ -1,5 +1,6 @@
 package com.rfid.server.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -12,7 +13,7 @@ public class TicketModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_ticket")
-    private Long ticketID;
+    private int ticketID;
 
     // data de uso da passagem
     @Column(name = "date_user", nullable = false)
@@ -21,6 +22,7 @@ public class TicketModel {
     // usuário relacionado a passagem
     @ManyToOne(fetch = FetchType.LAZY) // define uma relação muitos pra um
     @JoinColumn(name = "id_user", nullable = false)
+    @JsonIgnore
     private UserModel user;
 
     // construtor que inicializa a data
@@ -36,7 +38,7 @@ public class TicketModel {
         return dateUser;
     }
 
-    public Long getTicketID() {
+    public int getTicketID() {
         return ticketID;
     }
 
@@ -45,7 +47,7 @@ public class TicketModel {
         this.dateUser = LocalDateTime.now();
     }
 
-    public void setTicketID(Long ticketID) {
+    public void setTicketID(int ticketID) {
         this.ticketID = ticketID;
     }
 

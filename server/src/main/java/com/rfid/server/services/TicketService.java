@@ -22,24 +22,6 @@ public class TicketService {
         this.ticketRepository = ticketRepository;
     }
 
-    // adiciona ticket pelo cpf
-    @Transactional
-    public UserModel addTicketByCpf(String cpf, int tickets) throws UserNotFound, InvalidNumberTickets{
-        if(tickets <= 0)
-            throw  new InvalidNumberTickets("Quantidade menor ou igual a zero de tickets!");
-
-        Optional<UserModel> user = userRepository.findByCpf(cpf);
-
-        if(user.isEmpty())
-            throw new UserNotFound("Usuário não encontrdo");
-
-        user.get().setTickets(user.get().getTickets() + tickets); // adiciona os tickets
-        userRepository.save(user.get()); // salva o novo valor no banco de dados
-
-        return user.get();
-    }
-
-
     // adiciona ticket pela tag
     @Transactional
     public UserModel addTicketByTagUid(String uid, int tickets) throws UserNotFound, InvalidNumberTickets{

@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
-public interface TicketRepository extends JpaRepository<TicketModel, Long> {
+public interface TicketRepository extends JpaRepository<TicketModel, Integer> {
 
     // encontra todas as passagens usadas por um cpf nesse intervalo de tempo
     public List<TicketModel> findByUserCpfAndDateUserBetween(String cpf, LocalDateTime init, LocalDateTime end);

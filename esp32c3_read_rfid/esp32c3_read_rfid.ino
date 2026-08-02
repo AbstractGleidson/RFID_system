@@ -26,7 +26,7 @@ void setup() {
 
   Serial.println();
   Serial.println("=========== LEITOR PRONTO ==========");
-  Serial.println("Aproxime a Tag");
+  Serial.println("          Aproxime a Tag");
   Serial.println("====================================");
 }
 

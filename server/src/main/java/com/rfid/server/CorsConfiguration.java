@@ -15,7 +15,7 @@ public class CorsConfiguration {
             public void addCorsMappings(CorsRegistry registry) {
                 // Permite requisições de qualquer origem para qualquer endpoint
                 registry.addMapping("/**")
-                        .allowedOrigins("*") // Em produção, mude para a URL real do frontend
+                        .allowedOrigins("*")
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*");
             }

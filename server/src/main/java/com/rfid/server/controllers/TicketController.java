@@ -9,7 +9,6 @@ import com.rfid.server.repositories.UserRepository;
 import com.rfid.server.resquests.AddTicketUidRequest;
 import com.rfid.server.resquests.UserBodyReturnRequest;
 import com.rfid.server.services.TicketService;
-import org.apache.catalina.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -20,6 +19,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+// Controle do fluxo de atividade dos tickets
 @RestController
 @RequestMapping("/tickets")
 public class TicketController {
@@ -34,11 +34,10 @@ public class TicketController {
     private UserRepository userRepository;
 
     // Endpoint: Cadastra o uso de um ticket
-    // Caminho completo: GET /tickets/user/{tag_uid}
+    // Caminho completo: GET /tickets/use/{tag_uid}
     @CrossOrigin
     @GetMapping("/use/{tag_uid}")
     public ResponseEntity<?> registerUserTicket(@PathVariable String tag_uid) throws UserNotFound, InvalidNumberTickets {
-
         try{
             TicketModel ticket = ticketService.userTicket(tag_uid);
             Optional<UserModel> userOptional = userRepository.findByTagUid(tag_uid);
@@ -70,7 +69,7 @@ public class TicketController {
     }
 
     // Endpoint: Adiciona tickets para um usuário pelo uid
-    // Caminho completo: GET /tickets/add/{tag_id}
+    // Caminho completo: GET /tickets/add
     @PostMapping("/tag/add")
     public ResponseEntity<?> addTicketUid(@RequestBody AddTicketUidRequest requestBody) throws UserNotFound, InvalidNumberTickets {
 
@@ -95,32 +94,32 @@ public class TicketController {
         return ResponseEntity.ok().body(ticketRepository.findByUserCpf(cpf));
     }
 
-    // Endpoint: Busca a lista de tickets de um usuário pelo cpf
-    // Caminho completo: GET /tickets/tag/{cpf}
+    // Endpoint: Busca a lista de tickets de um usuário pelo uid
+    // Caminho completo: GET /tickets/tag/{uid}
     @GetMapping("/tag/{uid}")
     public ResponseEntity<List<TicketModel>> searchTicketByUid(@PathVariable String uid) throws UserNotFound, InvalidNumberTickets {
         return ResponseEntity.ok().body(ticketRepository.findByUserTagUid(uid));
     }
 
-    // Endpoint: Busca histórico de tickets de um usuário pelo CPF num intervalo de tempo.
-    //Caminho completo: GET /tickets/cpf/{cpf}?inicio={dataIso}&fim={dataIso}
+    // Endpoint: Busca histórico de tickets de um usuário pelo cpf num intervalo de tempo.
+    //Caminho completo: GET /tickets/cpf/{cpf}
     @GetMapping("/interval/cpf/{cpf}")
     public ResponseEntity<List<TicketModel>> searchTicketByCpfBetween(
             @PathVariable String cpf,
-            @RequestParam("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime init,
-            @RequestParam("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime end
+            @RequestParam("init") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime init,
+            @RequestParam("end") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime end
     ) {
         List<TicketModel> tickets = ticketRepository.findByUserCpfAndDateUserBetween(cpf, init, end);
         return ResponseEntity.ok().body(tickets);
     }
 
-    // Endpoint: Busca histórico de tickets de um usuário pelo UID da Tag num intervalo de tempo.
-    // Caminho completo: GET /tickets/tag/{uid}?inicio={dataIso}&fim={dataIso}
+    // Endpoint: Busca histórico de tickets de um usuário pelo uid num intervalo de tempo.
+    // Caminho completo: GET /tickets/tag/{uid}
     @GetMapping("/interval/tag/{uid}")
     public ResponseEntity<List<TicketModel>> searchTicketByUidBetween(
             @PathVariable String uid,
-            @RequestParam("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime init,
-            @RequestParam("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime end) {
+            @RequestParam("init") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime init,
+            @RequestParam("end") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime end) {
         List<TicketModel> tickets = ticketRepository.findByUserTagUidAndDateUserBetween(uid, init, end);
 
         return ResponseEntity.ok().body(tickets);
